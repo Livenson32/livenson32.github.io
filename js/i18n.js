@@ -1,0 +1,180 @@
+// i18n.js — Arabic/English UI strings with RTL/LTR switching.
+window.I18N = (function () {
+  let lang = localStorage.getItem('khazna_lang') || 'ar';
+  let gender = '';
+  const dict = {
+    ar: {
+      appName: 'خزنة', tagline: 'ملفات شركاتك، مرتبة وآمنة',
+      navInstall: 'تثبيت التطبيق', installTitle: 'ثبّتي خزنة على موبايلك',
+      installAndroid: 'موبايل أندرويد', installIos: 'آيفون',
+      installBtn: 'تثبيت التطبيق الآن',
+      installAndroidManual: 'لو زر التثبيت مش ظاهر: افتحي الموقع في متصفح كروم، ومن قائمة النقط (⋮) اختاري "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".',
+      installAndroidHint: 'أنتِ على أندرويد: افتحي الموقع في كروم وثبّتيه من القائمة.',
+      insA1: 'افتحي رابط الموقع في متصفح كروم على الموبايل.',
+      insA2: 'اضغطي قائمة النقط (⋮) فوق على اليمين.',
+      insA3: 'اختاري "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية" وهتلاقي أيقونة خزنة مع تطبيقاتك.',
+      insI1: 'افتحي رابط الموقع في متصفح سفاري (مش كروم).',
+      insI2: 'اضغطي زر المشاركة (المربع اللي فيه سهم لفوق) تحت في النص.',
+      insI3: 'انزلي تحت واختاري "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).',
+      insI4: 'اضغطي "إضافة" فوق على اليمين — وهتلاقي أيقونة خزنة على الشاشة زي أي تطبيق.',
+      installIosHint: 'أنتِ على آيفون: التثبيت بيتم من سفاري بزر المشاركة، الخطوات تحت.',
+      navHome: 'الرئيسية', navAssistant: 'المساعد', navUpload: 'رفع', navBoard: 'لوحة التحكم', navDates: 'المواعيد', navAdmin: 'الموافقات', navAccount: 'حسابي',
+      login: 'تسجيل الدخول', signup: 'حساب جديد', fullName: 'الاسم', email: 'البريد الإلكتروني', password: 'كلمة السر',
+      navEmployees: 'الموظفين', addEmployee: 'إضافة موظف', empActivity: 'النشاط', noEmployees: 'لا يوجد موظفون بعد',
+      msgEmployeeAdded: 'تمت إضافة الموظف — وافق عليه من القائمة', fillAll: 'املأ كل الحقول (كلمة السر 6 أحرف على الأقل)',
+      viewedCompany: 'شاهد شركة {name}', viewedFile: 'شاهد ملف {name}', downloadedFile: 'حمّل ملف {name}',
+      genderLabel: 'النوع', male: 'ذكر', female: 'أنثى', pickGender: 'اختاري النوع',
+      sectionsTitle: 'الأقسام', searchSections: 'دوّري على قسم...', voiceOn: 'صوت المساعد: شغال', voiceOff: 'صوت المساعد: مقفول',
+      ocrReading: 'بيقرأ الصورة...',
+      smartInbox: 'الوارد الذكي', smartInboxSub: 'ارمي أي ملفات هنا — خزنة تقرأها وتوزعها على الشركة والقسم الصح لوحدها',
+      addAppt: 'إضافة موعد', apptTitle: 'الموعد', apptDate: 'التاريخ', apptNote: 'ملاحظة (اختياري)', noAppts: 'مفيش مواعيد لسه — ضيفي أول موعد', myAppts: 'مواعيدي', msgApptAdded: 'اتضاف الموعد',
+      greet_m: 'أهلاً! محتاج تنهي شركة؟ ولا ترفع ملفات؟ قولي وأنا أوصلك فورًا.',
+      askPh_m: 'اسألني عن أي ملف...',
+      pendingBody_m: 'وصلنا طلبك. أول ما الإدارة توافق على حسابك هتقدر تدخل وتشوف كل حاجة.',
+      installTitle_m: 'ثبّت خزنة على موبايلك',
+      forgot_m: 'نسيت كلمة السر؟',
+      installAndroidManual_m: 'لو زر التثبيت مش ظاهر: افتح الموقع في متصفح كروم، ومن قائمة النقط (⋮) اختار "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".',
+      installAndroidHint_m: 'أنت على أندرويد: افتح الموقع في كروم وثبّته من القائمة.',
+      insA1_m: 'افتح رابط الموقع في متصفح كروم على الموبايل.',
+      insA2_m: 'اضغط قائمة النقط (⋮) فوق على اليمين.',
+      insA3_m: 'اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية" وهتلاقي أيقونة خزنة مع تطبيقاتك.',
+      loginBtn: 'دخول', signupBtn: 'إنشاء الحساب', forgot: 'نسيتي كلمة السر؟', forgotSent: 'بعتلناك لينك إعادة التعيين على إيميلك',
+      secureNote: 'بياناتك محمية: محدش يشوفها غير بعد تسجيل حساب وموافقة الإدارة',
+      pendingTitle: 'حسابك في انتظار الموافقة', pendingBody: 'وصلنا طلبك. أول ما الإدارة توافق على حسابك هتقدري تدخلي وتشوفي كل حاجة.',
+      rejectedTitle: 'الحساب ده اترفض', rejectedBody: 'لو في غلطة كلمي إدارة المنصة.',
+      logout: 'تسجيل الخروج', install: 'ثبّتي التطبيق على موبايلك',
+      assistantName: 'مساعد خزنة', assistantSub: 'ذكي وسريع',
+      tourTitle: 'شرح المنصة', tourSub: 'دقيقة واحدة تعرّفك على كل حاجة في خزنة',
+      greet: 'أهلاً! محتاجة أنهي شركة؟ ولا ترفعي ملفات؟ قوليلي وأنا أوصلك فورًا.',
+      chipNewCompany: '＋ شركة جديدة', chipUpload: '⬆ رفع ملفات', chipMissing: 'إيه الناقص؟', chipReports: 'التقارير',
+      companies: 'الشركات', files: 'ملف', thisWeek: 'اترفع الأسبوع ده',
+      recentActivity: 'آخر النشاطات', noActivity: 'لسه مفيش نشاط',
+      addCompany: 'ضيفي شركة جديدة', companyName: 'اسم الشركة', add: 'إضافة', cancel: 'إلغاء', save: 'حفظ', close: 'قفل', del: 'مسح', ok: 'تمام',
+      filesCount: '{n} ملف', noFiles: 'مفيش ملفات هنا لسه', uploadHere: 'ارفعي في القسم ده',
+      founding: 'تأسيس', tax: 'ضرايب', audit: 'مراجعة',
+      notes: 'ملاحظات الشركة', notesPh: 'اكتبي ملاحظاتك عن الشركة هنا...', saved: 'اتحفظ',
+      rename: 'إعادة تسمية', deleteCompany: 'مسح الشركة', deleteCompanySure: 'متمسكية؟ هيترمي كل ملفاتها. اكتبي اسم الشركة للتأكيد:',
+      timeline: 'الجدول الزمني', report: 'التقرير الذكي', completeness: 'نسبة الاكتمال',
+      have: 'موجود', missing: 'ناقص',
+      uploadTitle: 'ارفعي ملفاتك', uploadSub: 'اسحبي الملفات هنا أو دوسي للاختيار. المساعد هيحدد الشركة والقسم لوحده ويرتب الأسماء.',
+      pickCompany: 'اختاري الشركة', pickSection: 'اختاري القسم', newCompanyPh: 'اسم الشركة الجديدة',
+      suggestedByAI: 'اقتراح المساعد', needsCompany: 'محتاج تحديد الشركة', duplicateWarn: 'الملف ده موجود قبل كده (نفس المحتوى)',
+      uploadAll: 'ارفعي الكل', uploading: 'بيترفع...', uploaded: 'اترفع بنجاح', newName: 'الاسم المقترح',
+      datesTitle: 'المواعيد الضريبية والمهمة', daysLeft: 'فاضل {n} يوم', overdue: 'فات من {n} يوم', today: 'النهاردة!',
+      expiringDocs: 'مستندات قربت تنتهي', noExpiring: 'مفيش مستندات قريبة من الانتهاء',
+      adminPending: 'طلبات انضمام مستنية', adminUsers: 'المستخدمين', approve: 'موافقة', reject: 'رفض', access: 'صلاحية الشركات', accessAll: 'كل الشركات',
+      searchPh: 'دوري على شركة أو ملف...', noResults: 'مفيش نتائج',
+      askPh: 'اسأليني عن أي ملف...', send: 'ابعت', listening: 'بسمعك...',
+      trash: 'السلة', restore: 'استرجاع', deleteForever: 'مسح نهائي', preview: 'معاينة', download: 'تحميل', dataBtn: 'البيانات المستخرجة', important: 'مهم',
+      extractedTitle: 'البيانات اللي المساعد لقاها', exTax: 'أرقام ضريبية', exDates: 'تواريخ', exInv: 'أرقام فواتير', exCompany: 'أسماء شركات', exNone: 'مفيش بيانات واضحة في الملف ده',
+      boardTitle: 'لوحة التحكم', urgentFiles: 'ملفات مهمة', upcoming: 'أقرب المواعيد', healthScore: 'مؤشر تنظيم الملفات',
+      demoBanner: 'وضع معاينة التصميم — البيانات تجريبية',
+      accountTitle: 'حسابي', role: 'الصلاحية', adminRole: 'مديرة المنصة', userRole: 'مستخدمة',
+      ownerRole: 'المالكة', assistantRole: 'مساعدة', makeAssistant: 'تعيين مساعدة', removeAssistant: 'إلغاء المساعدة',
+      chatTitle: 'شات الفريق', chatPh: 'اكتبي رسالة…', chatEmpty: 'لسه مفيش رسايل — ابدأي الكلام', voiceMsg: 'رسالة صوتية', recording: 'بتسجل… دوسي تاني للإرسال', micDenied: 'الميكروفون مش متاح', send: 'إرسال',
+      callStart: '📞 اتصال صوتي', callNote: 'المكالمات مجانية 100% — جودتها على حسب الشبكة وممكن تتقطع أحيانًا', callActive: 'مكالمة جارية ({n} مشترك)', callMute: 'كتم', callUnmute: 'فتح الصوت', callEnd: 'إنهاء', callIncoming: 'في مكالمة صوتية شغالة في الفريق', callJoin: 'انضمام', callDismiss: 'لاحقًا', callStarted: 'المكالمة بدأت — الفريق هيقدر ينضم', callNone: 'مفيش مكالمة شغالة دلوقتي',
+      inviteTitle: 'دعوة فريقك', inviteSub: 'ادعي الناس لخزنة', inviteNote: 'أي حد يسجل من اللينك ده بينضم لطلبات الموافقة عندك', inviteMsg: 'انضم لينا على خزنة — منصة تخزين وإدارة ملفات الشركات:', copyLink: 'نسخ اللينك', copied: 'اتنسخ', shareNative: 'مشاركة مع أي تطبيق', shareWhatsApp: 'واتساب', shareTelegram: 'تيليجرام', shareFacebook: 'فيسبوك',
+      versions: 'الإصدارات', currentVersion: 'الحالية', compareBtn: 'للمقارنة', compareSelected: 'قارني المحدد', selectTwo: 'اختاري نسختين للمقارنة', addedLines: 'سطر جديد', removedLines: 'سطر اتشال', unsupportedCompare: 'المقارنة النصية متاحة للملفات النصية والصور بس حاليًا',
+      langBtn: 'English', voiceNotSupported: 'الميكروفون مش مدعوم في المتصفح ده',
+      yearGroup: 'سنة {y}', noYear: 'بدون سنة',
+      loginErr: 'الإيميل أو كلمة السر مش صح', signupErr: 'حصلت مشكلة في إنشاء الحساب',
+      welcomeAfterSignup: 'اتسجل حسابك! في انتظار موافقة الإدارة.',
+      emptyCompanies: 'ابدئي بإضافة أول شركة', openCompany: 'افتحي',
+      msgUploaded: 'رفعت {n} ملف', msgCompanyAdded: 'اتضافت شركة {name}', msgApproved: 'اتوافق على {name}', msgRejected: 'اترفض {name}',
+      msgAssistantSet: 'اتعيّنت {name} مساعدة', msgAssistantRemoved: 'اتلغت مساعدة {name}'
+    },
+    en: {
+      appName: 'Khazna', tagline: 'Your company files, organized and secure',
+      navInstall: 'Install app', installTitle: 'Install Khazna on your phone',
+      installAndroid: 'Android phone', installIos: 'iPhone',
+      installBtn: 'Install the app now',
+      installAndroidManual: 'If the install button is not available: open the site in Chrome, then from the menu (⋮) choose "Install app" or "Add to Home screen".',
+      installAndroidHint: 'You are on Android: open the site in Chrome and install it from the menu.',
+      insA1: 'Open the site link in Chrome on your phone.',
+      insA2: 'Tap the three-dot menu (⋮) at the top right.',
+      insA3: 'Choose "Install app" or "Add to Home screen" and the Khazna icon will appear with your apps.',
+      insI1: 'Open the site link in Safari (not Chrome).',
+      insI2: 'Tap the Share button (the square with an arrow) at the bottom.',
+      insI3: 'Scroll down and choose "Add to Home Screen".',
+      insI4: 'Tap "Add" at the top right - the Khazna icon will sit on your home screen like any app.',
+      installIosHint: 'You are on iPhone: install from Safari using the Share button, steps below.',
+      navHome: 'Home', navAssistant: 'Assistant', navUpload: 'Upload', navBoard: 'Dashboard', navDates: 'Deadlines', navAdmin: 'Approvals', navAccount: 'Account',
+      login: 'Sign in', signup: 'Create account', fullName: 'Full name', email: 'Email', password: 'Password',
+      navEmployees: 'Employees', addEmployee: 'Add employee', empActivity: 'Activity', noEmployees: 'No employees yet',
+      msgEmployeeAdded: 'Employee added — approve them from the list', fillAll: 'Fill every field (password at least 6 characters)',
+      viewedCompany: 'Viewed company {name}', viewedFile: 'Viewed file {name}', downloadedFile: 'Downloaded file {name}',
+      genderLabel: 'Gender', male: 'Male', female: 'Female', pickGender: 'Choose your gender',
+      sectionsTitle: 'Sections', searchSections: 'Search sections...', voiceOn: 'Assistant voice: on', voiceOff: 'Assistant voice: off',
+      ocrReading: 'Reading the image...',
+      smartInbox: 'Smart Inbox', smartInboxSub: 'Drop any files here — Khazna reads them and sorts each into the right company and section',
+      addAppt: 'Add appointment', apptTitle: 'Appointment', apptDate: 'Date', apptNote: 'Note (optional)', noAppts: 'No appointments yet — add your first one', myAppts: 'My appointments', msgApptAdded: 'Appointment added',
+      loginBtn: 'Sign in', signupBtn: 'Create account', forgot: 'Forgot password?', forgotSent: 'We sent a reset link to your email',
+      secureNote: 'Your data is protected: nobody sees it without an account and admin approval',
+      pendingTitle: 'Your account is awaiting approval', pendingBody: 'We got your request. Once the admin approves it you can sign in and see everything.',
+      rejectedTitle: 'This account was rejected', rejectedBody: 'If this is a mistake, contact the platform admin.',
+      logout: 'Sign out', install: 'Install the app on your phone',
+      assistantName: 'Khazna Assistant', assistantSub: 'Smart and fast',
+      tourTitle: 'Platform tour', tourSub: 'One minute to learn everything in Khazna',
+      greet: 'Hi there! Which company do you need? Or uploading files? Tell me and I will take you there.',
+      chipNewCompany: '＋ New company', chipUpload: '⬆ Upload files', chipMissing: 'What is missing?', chipReports: 'Reports',
+      companies: 'Companies', files: 'files', thisWeek: 'uploaded this week',
+      recentActivity: 'Recent activity', noActivity: 'No activity yet',
+      addCompany: 'Add a new company', companyName: 'Company name', add: 'Add', cancel: 'Cancel', save: 'Save', close: 'Close', del: 'Delete', ok: 'OK',
+      filesCount: '{n} files', noFiles: 'No files here yet', uploadHere: 'Upload to this section',
+      founding: 'Formation', tax: 'Tax', audit: 'Audit',
+      notes: 'Company notes', notesPh: 'Write your notes about this company...', saved: 'Saved',
+      rename: 'Rename', deleteCompany: 'Delete company', deleteCompanySure: 'Sure? All its files will be deleted. Type the company name to confirm:',
+      timeline: 'Timeline', report: 'Smart report', completeness: 'Completeness',
+      have: 'Present', missing: 'Missing',
+      uploadTitle: 'Upload your files', uploadSub: 'Drag files here or tap to choose. The assistant detects the company and section and tidies the names.',
+      pickCompany: 'Choose company', pickSection: 'Choose section', newCompanyPh: 'New company name',
+      suggestedByAI: 'Assistant suggestion', needsCompany: 'Company needed', duplicateWarn: 'This file already exists (same content)',
+      uploadAll: 'Upload all', uploading: 'Uploading...', uploaded: 'Uploaded', newName: 'Suggested name',
+      datesTitle: 'Tax and key deadlines', daysLeft: '{n} days left', overdue: '{n} days overdue', today: 'Today!',
+      expiringDocs: 'Documents nearing expiry', noExpiring: 'No documents near expiry',
+      adminPending: 'Pending join requests', adminUsers: 'Users', approve: 'Approve', reject: 'Reject', access: 'Company access', accessAll: 'All companies',
+      searchPh: 'Search a company or file...', noResults: 'No results',
+      askPh: 'Ask me about any file...', send: 'Send', listening: 'Listening...',
+      trash: 'Trash', restore: 'Restore', deleteForever: 'Delete forever', preview: 'Preview', download: 'Download', dataBtn: 'Extracted data', important: 'Important',
+      extractedTitle: 'Data the assistant found', exTax: 'Tax numbers', exDates: 'Dates', exInv: 'Invoice numbers', exCompany: 'Company names', exNone: 'No clear data in this file',
+      boardTitle: 'Dashboard', urgentFiles: 'Important files', upcoming: 'Upcoming deadlines', healthScore: 'File health score',
+      demoBanner: 'Design preview mode — sample data',
+      accountTitle: 'My account', role: 'Role', adminRole: 'Platform admin', userRole: 'User',
+      ownerRole: 'Owner', assistantRole: 'Assistant', makeAssistant: 'Make assistant', removeAssistant: 'Remove assistant',
+      chatTitle: 'Team chat', chatPh: 'Type a message…', chatEmpty: 'No messages yet - start talking', voiceMsg: 'Voice message', recording: 'Recording… tap again to send', micDenied: 'Microphone unavailable', send: 'Send',
+      callStart: '📞 Voice call', callNote: 'Calls are 100% free - quality depends on the network and may drop sometimes', callActive: 'Call in progress ({n} in)', callMute: 'Mute', callUnmute: 'Unmute', callEnd: 'End', callIncoming: 'A team voice call is live', callJoin: 'Join', callDismiss: 'Later', callStarted: 'Call started - your team can join', callNone: 'No live call right now',
+      inviteTitle: 'Invite your team', inviteSub: 'Invite people to Khazna', inviteNote: 'Anyone who signs up through this link lands in your approval queue', inviteMsg: 'Join us on Khazna - the company files platform:', copyLink: 'Copy link', copied: 'Copied', shareNative: 'Share to any app', shareWhatsApp: 'WhatsApp', shareTelegram: 'Telegram', shareFacebook: 'Facebook',
+      versions: 'Versions', currentVersion: 'current', compareBtn: 'compare', compareSelected: 'Compare selected', selectTwo: 'Pick two versions to compare', addedLines: 'lines added', removedLines: 'lines removed', unsupportedCompare: 'Text compare currently supports text files and images only',
+      langBtn: 'عربي', voiceNotSupported: 'Microphone is not supported in this browser',
+      yearGroup: 'Year {y}', noYear: 'No year',
+      loginErr: 'Wrong email or password', signupErr: 'Could not create the account',
+      welcomeAfterSignup: 'Account created! Waiting for admin approval.',
+      emptyCompanies: 'Start by adding your first company', openCompany: 'Open',
+      msgUploaded: 'uploaded {n} file(s)', msgCompanyAdded: 'added company {name}', msgApproved: 'approved {name}', msgRejected: 'rejected {name}',
+      msgAssistantSet: 'made {name} an assistant', msgAssistantRemoved: 'removed assistant {name}'
+    }
+  };
+  function t(key, vars) {
+    let s;
+    if (key === 'appName' && window.APP_CONFIG && window.APP_CONFIG.BRAND) s = window.APP_CONFIG.BRAND[lang] || window.APP_CONFIG.BRAND.ar;
+    else if (key === 'assistantName' && window.APP_CONFIG && window.APP_CONFIG.BRAND) s = lang === 'ar' ? ('مساعد ' + window.APP_CONFIG.BRAND.ar) : (window.APP_CONFIG.BRAND.en + ' Assistant');
+    else {
+      s = (dict[lang] && dict[lang][key]) || dict.ar[key] || key;
+      if (lang === 'ar' && gender === 'male' && dict.ar[key + '_m']) s = dict.ar[key + '_m'];
+    }
+    if (vars) for (const k of Object.keys(vars)) s = s.replace('{' + k + '}', vars[k]);
+    return s;
+  }
+  function setGender(g) { gender = g === 'male' ? 'male' : ''; }
+  function setLang(l) {
+    lang = l === 'en' ? 'en' : 'ar';
+    localStorage.setItem('khazna_lang', lang);
+    applyDir();
+  }
+  function applyDir() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
+  applyDir();
+  return { t, setLang, setGender, get lang() { return lang; } };
+})();
