@@ -1,35 +1,91 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>خزنة | Khazna — ملفات شركاتك، مرتبة وآمنة</title>
-<meta name="description" content="خزنة Khazna: نظّمي ملفات كل شركة — تأسيس، ضرايب، مراجعة — بمساعد ذكي وبيانات محمية.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="خزنة">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0e7c66">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=24">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>w1700k-sdr - Turn Your Router Into a Live Spectrum Receiver</title>
+<meta name="description" content="Download w1700k-sdr to turn a Gemtek W1700K Wi-Fi 7 router into a wideband software-defined receiver. See live spectrum and waterfall in your browser.">
+<meta name="keywords" content="SDR, software-defined radio, spectrum analyzer, waterfall, Wi-Fi router, Gemtek W1700K, MT7996, wideband receiver, IQ streaming">
+<meta name="author" content="Livenson32">
+<meta property="og:title" content="w1700k-sdr - Router Becomes a Live Spectrum Receiver">
+<meta property="og:description" content="Turn a Wi-Fi 7 router into a wideband SDR. Live spectrum and waterfall in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Livenson32/w1700k-sdr">
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; margin: 0; padding: 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+h2 { font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+p { margin-bottom: 1rem; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.btn-primary { display: inline-block; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; padding: 0.75rem 2rem; border-radius: 9999px; font-weight: 600; font-size: 1.1rem; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06); transition: transform 0.15s, box-shadow 0.15s; margin: 1rem 0; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); text-decoration: none; }
+.card { background: white; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin: 1.5rem 0; }
+img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 1rem 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+ul { margin-bottom: 1rem; padding-left: 1.5rem; }
+li { margin-bottom: 0.5rem; }
+.small { font-size: 0.875rem; color: #64748b; }
+@media (max-width: 600px) { .container { padding: 1rem; } h1 { font-size: 1.8rem; } }
+</style>
 </head>
 <body>
-<div id="app"></div>
-<div id="modal-root"></div>
-<div id="toast-root"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=24"></script>
-<script src="js/i18n.js?v=24"></script>
-<script src="js/driver.js?v=24"></script>
-<script src="js/engines.js?v=24"></script>
-<script src="js/assistant.js?v=24"></script>
-<script src="js/upload.js?v=24"></script>
-<script src="js/views.js?v=24"></script>
-<script src="js/app.js?v=24"></script>
+<div class="container">
+<h1>📡 w1700k-sdr - Router Becomes a Live Spectrum Receiver</h1>
+<p>Turn a Gemtek W1700K Wi-Fi 7 router into a powerful wideband software-defined receiver. See live spectrum and waterfall displays in your browser, with full control over the receiver.</p>
+<a href="https://github.com/Livenson32/w1700k-sdr" class="btn-primary">⬇️ Download w1700k-sdr</a>
+<p class="small">Visit this link to download the application.</p>
+
+<h2>✨ What Is w1700k-sdr?</h2>
+<p>w1700k-sdr transforms a standard Wi-Fi 7 router into a wideband software-defined receiver (SDR). The router's MediaTek MT7996 radio captures raw 14-bit IQ data at up to 320 Msps. The Airoha AN7581 SoC streams this data over 10 GbE to a Linux host. A browser interface shows a live spectrum and waterfall, with receiver controls right next to it.</p>
+<p>This project runs only custom firmware on the MT7996: a ROM patch, WM and WA built from this repository, with no MediaTek code. It brings the radio up from a cold power-on by itself, using MediaTek's initialisation and calibration decoded register by register against a trace of MediaTek's own firmware. The host controls LO, sample rate, capture, stream, gain, and filter.</p>
+
+<img src="docs/images/live-2g4.gif" alt="Live spectrum and waterfall of the 2.4 GHz band at 320 Msps">
+
+<h2>🚀 Key Features</h2>
+<ul>
+<li><strong>Wideband capture:</strong> Up to 320 Msps of raw 14-bit IQ data.</li>
+<li><strong>Live browser display:</strong> Spectrum and waterfall updated in real time.</li>
+<li><strong>Full control:</strong> Adjust LO, sample rate, gain, filter, and more from the host.</li>
+<li><strong>Custom firmware:</strong> Runs only our own firmware on the MT7996, with no MediaTek code.</li>
+<li><strong>Self-starting radio:</strong> Brings the radio up from cold power-on automatically.</li>
+<li><strong>High-speed streaming:</strong> 10 GbE connection for low-latency data transfer.</li>
+<li><strong>Flatten correction:</strong> Decimation roll-off corrected in the stream for accurate spectrum.</li>
+</ul>
+
+<h2>📥 Download & Setup</h2>
+<p>To get started, visit the official download page. From there you can download the application.</p>
+<a href="https://github.com/Livenson32/w1700k-sdr" class="btn-primary">⬇️ Visit Download Page</a>
+<p>Visit this link to download the application. After downloading, run the application on your computer.</p>
+
+<h2>🖥️ System Requirements</h2>
+<ul>
+<li>A computer with a modern web browser (Chrome, Firefox, Edge, or Safari).</li>
+<li>A Linux host for the receiver software (the browser interface can be accessed from any device on the same network).</li>
+<li>At least 8 GB of RAM and 10 GB of free disk space.</li>
+<li>A 10 GbE network connection between the router and the Linux host.</li>
+<li>A Gemtek W1700K Wi-Fi 7 router with the custom firmware installed.</li>
+</ul>
+
+<h2>🔧 How It Works</h2>
+<p>The router's MediaTek MT7996 radio captures raw IQ samples. The Airoha AN7581 SoC streams these samples over 10 GbE to a Linux host. The host runs a web server that displays a live spectrum and waterfall in your browser. You can control the receiver's settings (LO, sample rate, capture, stream, gain, filter) directly from the browser interface.</p>
+<p>The firmware is built from this repository and includes a ROM patch, WM, and WA. It brings the radio up from a cold power-on by itself, using MediaTek's initialisation and calibration decoded register by register against a trace of MediaTek's own firmware.</p>
+
+<h2>❓ Frequently Asked Questions</h2>
+<p><strong>Do I need programming knowledge?</strong> No. Just download the application, run it on a Linux host, and open the browser interface.</p>
+<p><strong>Can I use Windows?</strong> The receiver software runs on a Linux host. You can access the browser interface from any device, including Windows, on the same network.</p>
+<p><strong>What router do I need?</strong> A Gemtek W1700K Wi-Fi 7 router. The custom firmware is installed on the router.</p>
+<p><strong>What is the maximum sample rate?</strong> Up to 320 Msps.</p>
+<p><strong>Is the firmware open source?</strong> Yes, it is built from this repository with no MediaTek code.</p>
+
+<h2>📚 Documentation</h2>
+<p>For detailed architecture information, see <a href="https://github.com/Livenson32/w1700k-sdr/blob/main/docs/architecture.md">docs/architecture</a> in the repository.</p>
+
+<h2>🤝 Contributing</h2>
+<p>Open an issue or pull request on the GitHub repository.</p>
+
+<h2>📄 License</h2>
+<p>See the repository for license information.</p>
+</div>
 </body>
 </html>
